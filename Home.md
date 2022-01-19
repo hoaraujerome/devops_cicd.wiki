@@ -11,8 +11,10 @@ https://www.davidc.net/sites/default/subnets/subnets.html
 https://cidr.xyz
 
 # Amazon Linux 2 AMI (HVM) - Kernel 5.10, SSD Volume Type 
+## AWS API 
 `aws ec2 describe-images --owners=amazon --filters "Name=architecture,Values=x86_64" "Name=virtualization-type,Values=hvm" "Name=name,Values=amzn2-ami-kernel-5.10*" "Name=block-device-mapping.volume-type,Values=gp2"`
 
+## Terraform
 data "aws_ami" "amazon_linux" {
   most_recent = true
   name_regex  = "amzn2-ami-kernel-5.10*"
